@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PDUFA Tracker | May-December 2026</title>
+    <meta
+      name="description"
+      content="Public-facing month-by-month tracker of May-December 2026 PDUFA dates compiled by Gunjan Ohri from FDA Tracker data and linked company disclosures."
+    />
+    <link rel="stylesheet" href="./pdufa-tracker.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#tracker">Skip to tracker</a>
+
+    <main class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Public Regulatory Resource</p>
+          <h1>PDUFA Watchlist for May-December 2026</h1>
+          <p class="hero-text">
+            A public-facing month-by-month tracker of PDUFA catalyst dates,
+            designed for quick scanning across company, therapy, disease, and
+            source context.
+          </p>
+        </div>
+
+        <aside class="hero-note-panel" aria-label="Byline and source context">
+          <p class="hero-note-kicker">Compiled by</p>
+          <p class="hero-note-name">Gunjan Ohri</p>
+          <dl class="hero-note-list">
+            <div>
+              <dt>Last updated</dt>
+              <dd>May 14, 2026</dd>
+            </div>
+            <div>
+              <dt>Source base</dt>
+              <dd>FDA Tracker calendar data and linked company disclosures</dd>
+            </div>
+            <div>
+              <dt>Presentation</dt>
+              <dd>Web version created with Codex</dd>
+            </div>
+          </dl>
+        </aside>
+      </header>
+
+      <section class="summary-grid" aria-label="Tracker summary">
+        <article class="summary-card summary-card-accent">
+          <p class="summary-label">Entries in View</p>
+          <p class="summary-value" id="summary-count">0</p>
+          <p class="summary-note" id="summary-scope">Loading tracker data...</p>
+        </article>
+
+        <article class="summary-card">
+          <p class="summary-label">Next PDUFA</p>
+          <p class="summary-value summary-value-compact" id="summary-next-date">TBD</p>
+          <p class="summary-note" id="summary-next-name">Waiting for data</p>
+        </article>
+
+        <article class="summary-card">
+          <p class="summary-label">Active Month</p>
+          <p class="summary-value summary-value-compact" id="summary-month">TBD</p>
+          <p class="summary-note" id="summary-month-note">0 events selected</p>
+        </article>
+
+        <article class="summary-card">
+          <p class="summary-label">Therapies in View</p>
+          <p class="summary-value" id="summary-therapy-count">0</p>
+          <p class="summary-note" id="summary-company-count">0 companies represented</p>
+        </article>
+      </section>
+
+      <section class="editorial-strip" aria-label="Methodology and disclaimer">
+        <p class="editorial-copy">
+          <strong>Methodology:</strong> This tracker compiles public PDUFA
+          entries listed on the FDA Tracker calendar for May through December
+          2026 and adds therapy and disease context from the linked public
+          disclosures attached to each event.
+        </p>
+        <p class="editorial-copy">
+          <strong>Note:</strong> PDUFA dates can shift. Use the source links on
+          each entry to verify the latest company disclosure or related public
+          update.
+        </p>
+      </section>
+
+      <section class="tracker-shell" id="tracker" aria-label="PDUFA tracker">
+        <div class="toolbar">
+          <div class="toolbar-copy">
+            <p class="toolbar-kicker">Browse the horizon</p>
+            <h2>Move month by month, or search across therapy and disease.</h2>
+          </div>
+
+          <div class="toolbar-controls">
+            <label class="search-field" for="tracker-search">
+              <span class="search-label">Search</span>
+              <input
+                id="tracker-search"
+                name="tracker-search"
+                type="search"
+                placeholder="Ticker, company, therapy, disease"
+                autocomplete="off"
+              />
+            </label>
+
+            <label class="toggle">
+              <input id="upcoming-toggle" type="checkbox" />
+              <span>Upcoming only</span>
+            </label>
+          </div>
+        </div>
+
+        <nav class="month-nav" id="month-nav" aria-label="Month selector"></nav>
+
+        <section class="month-panel" aria-live="polite">
+          <header class="month-header">
+            <div>
+              <p class="month-kicker">Selected month</p>
+              <h3 id="month-title">Loading...</h3>
+            </div>
+
+            <div class="month-header-actions">
+              <button class="nav-button" id="previous-month" type="button">
+                Previous
+              </button>
+              <button class="nav-button" id="next-month" type="button">
+                Next
+              </button>
+            </div>
+          </header>
+
+          <p class="month-description" id="month-description">
+            Loading month detail...
+          </p>
+
+          <div class="legend" aria-label="Event status legend">
+            <span class="legend-chip legend-chip-upcoming">Upcoming</span>
+            <span class="legend-chip legend-chip-today">Today</span>
+            <span class="legend-chip legend-chip-past">Past</span>
+          </div>
+
+          <div class="entry-list" id="entry-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <template id="entry-template">
+      <article class="entry-card">
+        <div class="entry-topline">
+          <div class="entry-date-block">
+            <p class="entry-date"></p>
+            <p class="entry-month-line"></p>
+          </div>
+
+          <div class="entry-company-block">
+            <div class="entry-title-row">
+              <p class="entry-ticker"></p>
+              <span class="status-badge"></span>
+            </div>
+            <p class="entry-company"></p>
+          </div>
+        </div>
+
+        <dl class="entry-detail-grid">
+          <div>
+            <dt>Therapy</dt>
+            <dd class="entry-therapy"></dd>
+          </div>
+          <div>
+            <dt>Disease</dt>
+            <dd class="entry-disease"></dd>
+          </div>
+          <div>
+            <dt>Date type</dt>
+            <dd class="entry-type"></dd>
+          </div>
+          <div>
+            <dt>Source</dt>
+            <dd>
+              <a class="entry-source" href="" rel="noreferrer" target="_blank"></a>
+            </dd>
+          </div>
+        </dl>
+      </article>
+    </template>
+
+    <script defer src="./pdufa-data.js"></script>
+    <script defer src="./pdufa-tracker.js"></script>
+  </body>
+</html>
